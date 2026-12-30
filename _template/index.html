@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PROJECT TITLE — Case Study</title>
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="CGI &amp; Animation Case Study.">
+  <meta name="theme-color" content="#000000">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/case-study.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <span class="topbar__brand">Client &nbsp;/&nbsp; Project</span>
+      <div class="topbar__meta">
+        <span>Format</span>
+        <span class="topbar__sep">/</span>
+        <span>2025</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="project-title">
+        <div class="hero__header" data-reveal>
+          <h1 id="project-title" class="hero__title">Project</h1>
+          <div class="hero__credits">
+            <p class="hero__kicker">Client &nbsp;/&nbsp; Format &nbsp;/&nbsp; Year</p>
+            <p class="hero__role">Animation &amp; Development</p>
+          </div>
+        </div>
+
+        <!-- Option A: Hero Image -->
+        <figure class="hero__stage" data-reveal="scale">
+          <img src="./media/hero.jpg" alt="Project keyframe">
+          <figcaption class="hero__caption">
+            <span>Presentation Still</span>
+            <span>Specification</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="chapter">
+        <div class="chapter__intro" data-reveal>
+          <div class="chapter__meta">
+            <div class="chapter__index">01 &nbsp;/&nbsp; Breakdown</div>
+            <h2 class="chapter__title">Section Heading</h2>
+          </div>
+          <div class="chapter__prose">
+            <p>Concise editorial description of motion staging, spatial mechanics, or visual development.</p>
+          </div>
+        </div>
+
+        <!-- Option B: Unlisted YouTube Embed (paste link into data-youtube-url) -->
+        <div class="stage" data-reveal="scale">
+          <div class="stage__viewport stage__viewport--16x9"
+               data-youtube-url=""
+               data-youtube-title="Project Breakdown">
+            <!-- Or place <video muted playsinline controls src="./media/clip.mp4"></video> when data-youtube-url is empty -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <span>Project &nbsp;/&nbsp; Year</span>
+      <div class="colophon__links">
+        <a href="../">All Works</a>
+        <a href="#project-title">Back to Top &uarr;</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../assets/js/case-player.js" defer></script>
+</body>
+</html>

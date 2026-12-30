@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATLAS — Netflix Anamorphic Billboard (2024)</title>
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="ATLAS — Netflix Anamorphic Billboard (2024). Animation &amp; visual development case study exploring forced-perspective motion staging, frame-boundary impact, and rigid-body destruction.">
+
+  <!-- Social / Messenger Unfurl Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ATLAS — Netflix Anamorphic Billboard / 2024">
+  <meta property="og:description" content="Anamorphic Billboard / Animation &amp; Development.">
+  <meta property="og:image" content="https://alexn1kk.github.io/portfolio/atlas/media/hero-canyon.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/case-study.css?v=3">
+</head>
+<body>
+
+  <div class="shell">
+    <!-- Minimalist Technical Masthead -->
+    <header class="topbar">
+      <span class="topbar__brand">Netflix &nbsp;/&nbsp; Atlas</span>
+      <div class="topbar__meta">
+        <span>Anamorphic Billboard</span>
+        <span class="topbar__sep">/</span>
+        <span class="topbar__hide-sm">Animation &amp; Development</span>
+        <span class="topbar__sep topbar__hide-sm">/</span>
+        <span>2024</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================================================================
+           HERO — 4x Upscaled Presentation Still
+           ================================================================ -->
+      <section class="hero" aria-labelledby="project-title">
+        <div class="hero__header" data-reveal>
+          <h1 id="project-title" class="hero__title">Atlas</h1>
+          <div class="hero__credits">
+            <p class="hero__kicker">Netflix &nbsp;/&nbsp; Anamorphic Billboard &nbsp;/&nbsp; 2024</p>
+            <p class="hero__role">Animation &amp; Development</p>
+          </div>
+        </div>
+
+        <figure class="hero__stage" data-reveal="scale" style="--delay: 110ms">
+          <a href="./media/hero-canyon-4k.jpg"
+             class="plate__media"
+             data-zoom-src="./media/hero-canyon-4k.jpg"
+             data-zoom-caption="ATLAS — Presentation Keyframe (4K Master)"
+             data-zoom-meta="Netflix / Anamorphic Billboard / 2024">
+            <picture>
+              <source srcset="./media/hero-canyon.webp" type="image/webp">
+              <img src="./media/hero-canyon.jpg"
+                   width="2560"
+                   height="1190"
+                   fetchpriority="high"
+                   alt="Atlas mech poised inside a curved sunlit red-rock canyon anamorphic billboard display">
+            </picture>
+          </a>
+          <figcaption class="hero__caption">
+            <span>Presentation Still &mdash; Curved Corner Display</span>
+            <span>Forced-Perspective Volume</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- ================================================================
+           01 / IN CONTEXT — Upscaled 1440p / 120fps Live Facade Study
+           ================================================================ -->
+      <section class="chapter" id="in-context" aria-labelledby="heading-context">
+        <div class="chapter__intro" data-reveal>
+          <div class="chapter__meta">
+            <div class="chapter__index">01 &nbsp;/&nbsp; In Context</div>
+            <h2 id="heading-context" class="chapter__title">Breaking the Facade</h2>
+          </div>
+          <div class="chapter__prose">
+            <p>
+              Live capture on the curved architectural LED corner. At the apex of the strike, the mech’s forearm crosses over the painted inner bezel and extends past the lower edge of the screen while fractured rock spills toward the street.
+            </p>
+            <p>
+              The study player cycles automatically through real-time speed, smooth 0.25&times; slow motion (120&nbsp;fps interpolated to 30&nbsp;fps), and a peak-breach freeze-frame—or steps frame by frame across all 85 frames.
+            </p>
+          </div>
+        </div>
+
+        <div class="stage"
+             id="impact-player"
+             tabindex="0"
+             aria-label="In-context billboard impact player. Use Left and Right arrow keys for frame-by-frame inspection."
+             data-fps="120"
+             data-frames="85"
+             data-mobile-fps="60"
+             data-mobile-frames="43"
+             data-slow-rate="0.25"
+             data-freeze-ratio="0.71"
+             data-beat-ratios="0,0.51,0.71"
+             data-reveal="scale">
+          <div class="stage__viewport stage__viewport--16x9">
+            <video muted
+                   playsinline
+                   preload="auto"
+                   poster="./media/facade-poster.jpg"
+                   data-mobile-mp4="./media/facade-context-mobile.mp4">
+              <source src="./media/facade-context.webm" type="video/webm">
+              <source src="./media/facade-context.mp4" type="video/mp4">
+            </video>
+            <div class="stage__hud" data-hud data-frozen="false">
+              <span class="stage__hud-dot"></span>
+              <span data-hud-text>STUDY &middot; 1.0&times; REAL-TIME</span>
+            </div>
+          </div>
+
+          <div class="transport">
+            <div class="scrubber" data-scrubber role="slider" aria-label="Impact study timeline" aria-valuemin="1" aria-valuemax="85" aria-valuenow="61">
+              <div class="scrubber__track">
+                <div class="scrubber__fill" data-fill></div>
+                <div class="scrubber__ticks" data-ticks></div>
+                <div class="scrubber__head" data-head></div>
+              </div>
+            </div>
+
+            <div class="cues" aria-label="Key impact frames">
+              <button type="button" class="cue-btn" data-cue-ratio="0" data-cue-label="Recess Wind-Up">F01 &middot; Recess Wind-Up</button>
+              <button type="button" class="cue-btn" data-cue-ratio="0.51" data-cue-label="Bezel Crossing">F44 &middot; Bezel Crossing</button>
+              <button type="button" class="cue-btn" data-cue-ratio="0.71" data-cue-label="Peak Extension">F61 &middot; Peak Extension</button>
+            </div>
+
+            <div class="transport__bar">
+              <div class="transport__group" role="group" aria-label="Playback study modes">
+                <button type="button" class="ctrl-btn is-active" data-study-mode="cycle">Study Cycle</button>
+                <button type="button" class="ctrl-btn" data-study-mode="realtime">1.0&times; Loop</button>
+                <button type="button" class="ctrl-btn" data-study-mode="slow">0.25&times; Slow</button>
+                <button type="button" class="ctrl-btn" data-study-mode="freeze">Impact Still</button>
+              </div>
+
+              <div class="transport__group" role="group" aria-label="Frame stepping controls">
+                <button type="button" class="ctrl-btn" data-action="toggle">Pause</button>
+                <button type="button" class="ctrl-btn ctrl-btn--icon" data-action="prev" aria-label="Previous frame">&larr;</button>
+                <button type="button" class="ctrl-btn ctrl-btn--icon" data-action="next" aria-label="Next frame">&rarr;</button>
+              </div>
+
+              <div class="transport__readout">
+                <span class="transport__frame" data-frame-out>F 61 / 85 &middot; 0.50s</span>
+                <span data-spec-out>2560 &times; 1440 &middot; 120 FPS &middot; LIVE FACADE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           02 / ANIMATION BREAKDOWN — Juxtapose Comparison + Direct Stills
+           ================================================================ -->
+      <section class="chapter" id="animation-breakdown" aria-labelledby="heading-breakdown">
+        <div class="chapter__intro" data-reveal>
+          <div class="chapter__meta">
+            <div class="chapter__index">
+              <span>02 &nbsp;/&nbsp; Animation Breakdown</span>
+              <span class="chapter__badge">Work in Progress</span>
+            </div>
+            <h2 id="heading-breakdown" class="chapter__title">Motion Staging &amp; Fracture</h2>
+          </div>
+          <div class="chapter__prose">
+            <p>
+              Working animation and destruction pass blocking out the full choreography across the curved display mock-up. Heavy mechanical anticipation is held deep within the virtual cavity so each forward strike reads as a sudden breach of the screen plane.
+            </p>
+            <p>
+              Drag the vertical divider across the player to compare the raw 3D viewport animation pass against the style-transferred look study in frame-accurate sync.
+            </p>
+          </div>
+        </div>
+
+        <!-- Juxtapose Dual-Video Stage + Timeline + Direct Keyframe Strip -->
+        <div class="stage"
+             id="breakdown-player"
+             tabindex="0"
+             aria-label="Animation breakdown Juxtapose comparison player. Drag divider horizontally to compare passes, or use Left and Right arrow keys to step frames."
+             data-fps="30"
+             data-frames="332"
+             data-poster-frame="153"
+             data-beats="70,153,214"
+             data-reveal="scale">
+          <div class="stage__viewport stage__viewport--anamorphic compare-stage">
+            <!-- Base Layer (Left of divider): Raw 3D Viewport WIP -->
+            <div class="compare-stage__base">
+              <video data-main-video
+                     muted
+                     playsinline
+                     preload="auto"
+                     poster="./media/wip-poster.jpg"
+                     data-mobile-mp4="./media/wip-animation-mobile.mp4">
+                <source src="./media/wip-animation.webm" type="video/webm">
+                <source src="./media/wip-animation.mp4" type="video/mp4">
+              </video>
+            </div>
+
+            <!-- Clipped Overlay Layer (Right of divider): Style-Transferred Look Pass -->
+            <div class="compare-stage__overlay">
+              <video data-compare-video
+                     muted
+                     playsinline
+                     preload="auto"
+                     poster="./media/wip-styled-poster.jpg?v=4"
+                     data-mobile-mp4="./media/wip-styled-mobile.mp4?v=4">
+                <source src="./media/wip-styled.webm?v=4" type="video/webm">
+                <source src="./media/wip-styled.mp4?v=4" type="video/mp4">
+              </video>
+            </div>
+
+            <!-- Corner Pass Labels -->
+            <div class="compare-stage__tag compare-stage__tag--left" data-tag-left>
+              3D Viewport &middot; WIP
+            </div>
+            <div class="compare-stage__tag compare-stage__tag--right" data-tag-right data-base-label="Look Transfer">
+              Look Transfer
+            </div>
+
+            <!-- Live Sync Status Pill (Bottom Left) -->
+            <div class="stage__hud stage__hud--bottom" data-hud data-frozen="true">
+              <span class="stage__hud-dot"></span>
+              <span data-hud-text>F 154 &middot; STILL</span>
+            </div>
+
+            <!-- Draggable Vertical Juxtapose Divider -->
+            <div class="compare-stage__divider"
+                 data-compare-divider
+                 role="slider"
+                 tabindex="0"
+                 aria-label="Comparison split between 3D viewport and look transfer"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 aria-valuenow="50">
+              <span class="compare-stage__line"></span>
+              <span class="compare-stage__handle" aria-hidden="true">&lsaquo;&nbsp;&rsaquo;</span>
+            </div>
+          </div>
+
+          <div class="transport">
+            <div class="scrubber" data-scrubber role="slider" aria-label="332-frame WIP animation timeline" aria-valuemin="1" aria-valuemax="332" aria-valuenow="154">
+              <div class="scrubber__track">
+                <div class="scrubber__fill" data-fill></div>
+                <div class="scrubber__ticks" data-ticks></div>
+                <div class="scrubber__head" data-head></div>
+              </div>
+            </div>
+
+            <div class="cues" aria-label="Destruction beat markers">
+              <button type="button" class="cue-btn" data-wip-cue="70">02.33s &middot; Spire Fracture</button>
+              <button type="button" class="cue-btn" data-wip-cue="153">05.10s &middot; Diagonal Sweep</button>
+              <button type="button" class="cue-btn" data-wip-cue="214">07.13s &middot; Apex Eruption</button>
+            </div>
+
+            <div class="transport__bar">
+              <div class="transport__group" role="group" aria-label="Playback transport">
+                <button type="button" class="ctrl-btn" data-action="toggle">Play</button>
+                <button type="button" class="ctrl-btn ctrl-btn--icon" data-action="prev" aria-label="Previous frame">&larr;</button>
+                <button type="button" class="ctrl-btn ctrl-btn--icon" data-action="next" aria-label="Next frame">&rarr;</button>
+                <button type="button" class="ctrl-btn is-active" data-speed="1">1.0&times;</button>
+                <button type="button" class="ctrl-btn" data-speed="0.5">0.5&times;</button>
+              </div>
+
+              <div class="transport__group" role="group" aria-label="Comparison view presets">
+                <button type="button" class="ctrl-btn" data-split-preset="100">Viewport</button>
+                <button type="button" class="ctrl-btn is-active" data-split-preset="50">50 / 50</button>
+                <button type="button" class="ctrl-btn" data-split-preset="0">Look</button>
+              </div>
+
+              <div class="transport__readout">
+                <span class="transport__frame" data-frame-out>05.10s &middot; F 154 / 332</span>
+                <span>3008 &times; 1396 MASTER &middot; 30 FPS &middot; WIP</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Key Destruction Close-Up Stills Placed Directly Under the Video Player -->
+          <div class="video-frames" aria-label="Key destruction close-up frames">
+            <figure class="frame-tile">
+              <a href="./media/destruction-01-full.jpg"
+                 class="frame-tile__media"
+                 data-zoom-src="./media/destruction-01-full.jpg"
+                 data-zoom-caption="02.33s · F 071 — Spire Fracture & Wing Spill"
+                 data-zoom-meta="3008 × 1396 Work in Progress Render">
+                <picture>
+                  <source srcset="./media/destruction-01-detail.webp?v=3" type="image/webp">
+                  <img src="./media/destruction-01-detail.jpg?v=3"
+                       width="1400"
+                       height="1000"
+                       loading="lazy"
+                       alt="Close-up frame 71: forward strike shattering the left rock spire with fragments crossing onto the lateral wing">
+                </picture>
+              </a>
+              <figcaption class="frame-tile__bar">
+                <span class="frame-tile__code">02.33s &middot; F 071</span>
+                <div class="frame-tile__actions">
+                  <button type="button" class="link-action" data-wip-cue="70">Cue</button>
+                  <button type="button"
+                          class="link-action"
+                          data-zoom-src="./media/destruction-01-full.jpg"
+                          data-zoom-caption="02.33s · F 071 — Spire Fracture & Wing Spill"
+                          data-zoom-meta="3008 × 1396 Work in Progress Render">Full +</button>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="frame-tile">
+              <a href="./media/destruction-02-full.jpg"
+                 class="frame-tile__media"
+                 data-zoom-src="./media/destruction-02-full.jpg"
+                 data-zoom-caption="05.10s · F 154 — Diagonal Frame Breach"
+                 data-zoom-meta="3008 × 1396 Work in Progress Render">
+                <picture>
+                  <source srcset="./media/destruction-02-detail.webp?v=3" type="image/webp">
+                  <img src="./media/destruction-02-detail.jpg?v=3"
+                       width="1400"
+                       height="1000"
+                       loading="lazy"
+                       alt="Close-up frame 154: diagonal forearm sweep crossing the left corner bezel amid airborne boulders">
+                </picture>
+              </a>
+              <figcaption class="frame-tile__bar">
+                <span class="frame-tile__code">05.10s &middot; F 154</span>
+                <div class="frame-tile__actions">
+                  <button type="button" class="link-action" data-wip-cue="153">Cue</button>
+                  <button type="button"
+                          class="link-action"
+                          data-zoom-src="./media/destruction-02-full.jpg"
+                          data-zoom-caption="05.10s · F 154 — Diagonal Frame Breach"
+                          data-zoom-meta="3008 × 1396 Work in Progress Render">Full +</button>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="frame-tile">
+              <a href="./media/destruction-03-full.jpg"
+                 class="frame-tile__media"
+                 data-zoom-src="./media/destruction-03-full.jpg"
+                 data-zoom-caption="07.13s · F 215 — Central Apex Eruption"
+                 data-zoom-meta="3008 × 1396 Work in Progress Render">
+                <picture>
+                  <source srcset="./media/destruction-03-detail.webp?v=3" type="image/webp">
+                  <img src="./media/destruction-03-detail.jpg?v=3"
+                       width="1400"
+                       height="1000"
+                       loading="lazy"
+                       alt="Close-up frame 215: full-frontal rock wall eruption spilling simultaneously over the upper arch and lower sill">
+                </picture>
+              </a>
+              <figcaption class="frame-tile__bar">
+                <span class="frame-tile__code">07.13s &middot; F 215</span>
+                <div class="frame-tile__actions">
+                  <button type="button" class="link-action" data-wip-cue="214">Cue</button>
+                  <button type="button"
+                          class="link-action"
+                          data-zoom-src="./media/destruction-03-full.jpg"
+                          data-zoom-caption="07.13s · F 215 — Central Apex Eruption"
+                          data-zoom-meta="3008 × 1396 Work in Progress Render">Full +</button>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           03 / ENVIRONMENT DEVELOPMENT — Nocturnal Alpine Spatial Study
+           ================================================================ -->
+      <section class="chapter" id="environment-development" aria-labelledby="heading-env">
+        <div class="env-grid">
+          <div class="env-grid__aside" data-reveal>
+            <div class="chapter__index">03 &nbsp;/&nbsp; Environment Development</div>
+            <h2 id="heading-env" class="chapter__title">Alpine Recess Study</h2>
+            <p class="env-grid__note">
+              Early visual experiment testing forced-perspective depth inside a sharp 90&deg; architectural corner frame using a cold, nocturnal mountain environment.
+            </p>
+            <p class="env-grid__note">
+              Layered glacial ridges and volumetric storm haze explored deep spatial recession before the direction shifted to warm, sunlit canyon rock—maximizing silhouette separation against the dark mechanical chassis.
+            </p>
+            <div class="env-grid__specs">
+              <div><span>Stage</span><span>Visual Look Development</span></div>
+              <div><span>Geometry</span><span>90&deg; Corner Aperture</span></div>
+              <div><span>Palette Study</span><span>Nocturnal Glacial</span></div>
+            </div>
+          </div>
+
+          <figure class="plate env-grid__visual" data-reveal="scale" style="--delay: 100ms">
+            <a href="./media/env-snow.jpg"
+               class="plate__media"
+               data-zoom-src="./media/env-snow.jpg"
+               data-zoom-caption="Environment Development — Nocturnal Alpine Corner Study"
+               data-zoom-meta="Visual Experiment · 90° Architectural Recess">
+              <picture>
+                <source srcset="./media/env-snow.webp" type="image/webp">
+                <img src="./media/env-snow.jpg"
+                     width="1280"
+                     height="1280"
+                     loading="lazy"
+                     alt="Early environment development render showing a snow-covered alpine mountain valley recessed inside a 90-degree dark architectural corner frame">
+              </picture>
+            </a>
+            <figcaption class="plate__footer">
+              <div class="plate__meta">
+                <span class="plate__code">Alternative Environment Exploration</span>
+                <p class="plate__desc">
+                  Snow and overcast atmospheric depth study testing interior horizon perspective across an angled corner plane.
+                </p>
+              </div>
+              <div class="plate__actions">
+                <button type="button"
+                        class="link-action"
+                        data-zoom-src="./media/env-snow.jpg"
+                        data-zoom-caption="Environment Development — Nocturnal Alpine Corner Study"
+                        data-zoom-meta="Visual Experiment · 90° Architectural Recess">Inspect +</button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Colophon -->
+    <footer class="colophon">
+      <span>Atlas &nbsp;/&nbsp; Netflix Anamorphic Billboard &nbsp;/&nbsp; 2024</span>
+      <div class="colophon__links">
+        <a href="#project-title">Back to Top &uarr;</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Pure-Black Darkroom Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Full-resolution image viewer">
+    <div class="lightbox__top">
+      <span data-lb-caption></span>
+      <button type="button" class="ctrl-btn" data-lb-close>Close &times;</button>
+    </div>
+    <div class="lightbox__canvas">
+      <img data-lb-img src="" alt="">
+    </div>
+    <div class="lightbox__bottom">
+      <span data-lb-meta></span>
+      <span>Click anywhere or press Esc to close</span>
+    </div>
+  </div>
+
+  <script src="../assets/js/case-player.js?v=3" defer></script>
+</body>
+</html>
