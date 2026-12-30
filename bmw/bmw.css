@@ -1,0 +1,546 @@
+/* BMW i5 case study. Extends ../assets/css/case-study.css, which stays untouched. */
+
+/* Colours are sampled from the header render: unpainted clay, a dark wall, a lit wall,
+   and one paint colour, the red of the i5 M60 */
+html:has(.bmw) {
+  background: #d3d3d3;
+  color-scheme: light;
+}
+
+.bmw {
+  --bg: #d3d3d3;            /* lit wall */
+  --ink: #161616;
+  --ink-secondary: #3a3a3a;
+  --ink-muted: #505050;
+  --rule: #bababa;
+  --rule-strong: #8c8c8c;
+  --accent: #ae1420;        /* i5 M60 paint */
+  --film: 57.44;
+  /* Outer edge of the concrete frame inside the 55:23 picture */
+  --frame: polygon(0.75% 30.7%, 66.72% 0.6%, 99.2% 26%, 99.2% 97.8%, 66.72% 90%, 0.75% 99.3%);
+}
+
+.bmw img,
+.bmw video {
+  background: none;
+}
+
+/* Header --------------------------------------------------------------- */
+.street {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #8a8a8a;
+}
+
+.street video,
+.street img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.street.is-moving picture {
+  visibility: hidden;
+}
+
+/* The lettering is drawn in wall perspective inside the SVG, so it only has to cover the picture */
+.street__title {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.street__sign {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #f4f4f4;
+}
+
+.street__sign--phone {
+  display: none;
+}
+
+.street__name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.street__meta {
+  position: absolute;
+  right: 4vw;
+  top: 2vw;
+  margin: 0;
+  font-size: clamp(13px, 1.05vw, 18px);
+  color: var(--ink);
+}
+
+.bmw .street__pause {
+  position: absolute;
+  right: 4vw;
+  bottom: 2vw;
+  min-width: 66px;
+  border-color: #6e6e6e;
+  color: var(--ink);
+}
+
+/* Overview ------------------------------------------------------------ */
+/* The pavement of the render runs on into the page and brightens to the lit wall */
+.ground {
+  position: relative;
+  isolation: isolate;
+}
+
+.ground::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0 0;
+  z-index: -1;
+  background: linear-gradient(to right, #a4a4a4, #bcbcbc);
+  mask-image: linear-gradient(to bottom, #000, transparent 94%);
+}
+
+.overview {
+  padding: clamp(48px, 6vw, 104px) 0 clamp(72px, 9vw, 150px);
+}
+
+.overview__lead {
+  margin: 0;
+  max-width: 31ch;
+  font-size: clamp(1.6rem, 3.2vw, 3.2rem);
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.overview__role {
+  margin: clamp(22px, 2.2vw, 36px) 0 clamp(44px, 5vw, 80px);
+  max-width: 46ch;
+  font-size: clamp(1.02rem, 1.22vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.filmline__bar {
+  position: relative;
+  height: 44px;
+  background: linear-gradient(var(--rule-strong), var(--rule-strong)) 0 100% / 100% 2px no-repeat;
+}
+
+.filmline__bar a {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--from) / var(--film) * 100%);
+  width: calc(var(--len) / var(--film) * 100% - 3px);
+  height: 44px;
+  border-bottom: 2px solid var(--accent);
+  font-size: 14px;
+  color: var(--ink-secondary);
+  transition: color 0.2s ease, border-width 0.2s ease;
+}
+
+.filmline__bar a:hover {
+  color: var(--ink);
+  border-bottom-width: 8px;
+}
+
+.filmline__ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scenes -------------------------------------------------------------- */
+.scene,
+.flat {
+  padding-bottom: clamp(88px, 11vw, 190px);
+  scroll-margin-top: 12px;
+}
+
+.scene__stage {
+  position: relative;
+  width: 100%;
+  max-width: calc((100vh - 170px) * 55 / 23);
+  max-width: calc((100svh - 170px) * 55 / 23);
+  min-width: min(100%, 720px);
+  margin-inline: auto;
+  aspect-ratio: 55 / 23;
+  cursor: pointer;
+}
+
+.scene__stage video,
+.scene__still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  clip-path: var(--frame);
+}
+
+.scene__still {
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.scene[data-view="still"] .scene__still {
+  pointer-events: auto;
+  cursor: zoom-in;
+}
+
+.scene[data-view="motion"].has-frame .scene__still {
+  opacity: 0;
+}
+
+.scene__controls {
+  padding-top: 10px;
+}
+
+.scene__info,
+.film__head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px 32px;
+  align-items: baseline;
+}
+
+.scene__info {
+  padding-top: clamp(28px, 3vw, 48px);
+}
+
+.scene__title,
+.film__title {
+  grid-column: 1 / span 6;
+  margin: 0;
+  font-size: clamp(2rem, 4.4vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.scene__num {
+  margin-right: 0.45em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.scene__text {
+  grid-column: 7 / span 6;
+  margin: 0;
+  max-width: 46ch;
+  font-size: clamp(1.02rem, 1.22vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+/* Position line and buttons ------------------------------------------- */
+.line {
+  position: relative;
+  height: 28px;
+  cursor: ew-resize;
+  touch-action: none;
+  background: linear-gradient(var(--rule-strong), var(--rule-strong)) 0 50% / 100% 2px no-repeat;
+}
+
+.line i {
+  position: absolute;
+  top: 12px;
+  height: 4px;
+  left: calc(var(--from) / var(--film) * 100%);
+  width: calc(var(--len) / var(--film) * 100%);
+  background: var(--accent);
+}
+
+.line b {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 2px;
+  height: 18px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin-top: 6px;
+}
+
+.bar__group {
+  display: flex;
+  gap: 6px;
+}
+
+.bmw .ctrl-btn {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.bar__toggle {
+  min-width: 66px;
+}
+
+.bmw .ctrl-btn[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.bar__time {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Film and flat edit -------------------------------------------------- */
+.film {
+  padding-bottom: clamp(88px, 11vw, 190px);
+}
+
+.film__head {
+  padding-bottom: clamp(28px, 3vw, 48px);
+}
+
+.film__controls {
+  padding-top: 10px;
+}
+
+.film__play {
+  position: absolute;
+  /* In the empty corner above the frame, clear of the picture */
+  left: 4vw;
+  top: 0;
+  padding: clamp(12px, 1.2vw, 18px) clamp(20px, 2vw, 32px);
+  background: var(--ink);
+  color: #f4f4f4;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.film__play:hover {
+  background: #000;
+}
+
+.film.is-started .film__play {
+  display: none;
+}
+
+.film__stage:fullscreen {
+  max-width: none;
+  background: #000;
+}
+
+.film__stage:fullscreen video {
+  clip-path: none;
+}
+
+.volume {
+  align-items: center;
+  gap: 12px;
+}
+
+.volume__toggle {
+  min-width: 76px;
+}
+
+.volume input {
+  --level: 0%;
+  appearance: none;
+  width: 116px;
+  height: 34px;
+  margin: 0;
+  background: linear-gradient(to right, var(--ink) var(--level), var(--rule-strong) var(--level)) 0 50% / 100% 2px no-repeat;
+  cursor: pointer;
+}
+
+.volume input[hidden] {
+  display: none;
+}
+
+.volume input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.volume input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.volume input:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.flat__stage video {
+  width: 100%;
+  aspect-ratio: 13 / 3;
+}
+
+/* Neutral page chrome -------------------------------------------------- */
+.bmw .colophon,
+.bmw .lightbox__top,
+.bmw .lightbox__bottom {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-secondary);
+}
+
+/* Full-size stills keep their black surround, so the viewer stays dark */
+.bmw .lightbox {
+  --ink: #f2f2f2;
+  --ink-secondary: #b4b4b4;
+  --rule-strong: #555;
+  --bg: #000;
+}
+
+/* Mobile --------------------------------------------------------------- */
+@media (max-width: 820px) {
+  /* The empty corner is too small for the button here, the bar below leads instead */
+  .film__play {
+    display: none;
+  }
+
+  .film:not(.is-started) [data-toggle] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+
+  .scene__title,
+  .film__title,
+  .scene__text {
+    grid-column: 1 / -1;
+  }
+
+  /* Segment labels do not fit on a phone, so they become a list */
+  .filmline__bar {
+    display: grid;
+    height: auto;
+    padding-top: 26px;
+    background-position: 0 0;
+    background-size: 100% 2px;
+  }
+
+  .filmline__bar a {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 17px;
+    color: var(--ink);
+  }
+
+  .filmline__bar a:hover {
+    border-bottom-width: 1px;
+  }
+
+  .filmline__bar a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: calc(var(--from) / var(--film) * 100%);
+    width: calc(var(--len) / var(--film) * 100% - 2px);
+    height: 4px;
+    background: var(--accent);
+  }
+
+  .filmline__ends {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+  }
+
+  .filmline {
+    position: relative;
+  }
+}
+
+/* The phone cut of the header is 4:3, closer to the screen */
+@media (max-width: 720px) {
+  .street {
+    aspect-ratio: 4 / 3;
+  }
+
+  .street__sign--wide {
+    display: none;
+  }
+
+  .street__sign--phone {
+    display: block;
+  }
+
+  .street__meta {
+    left: 4vw;
+    right: auto;
+    top: auto;
+    bottom: 0;
+    line-height: 44px;
+  }
+
+  .bmw .street__pause {
+    right: 4vw;
+    bottom: 0;
+    height: 44px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .ground::before {
+    background: linear-gradient(to right, #a7a7a7, #b9b9b9);
+  }
+}
+
+@media (max-width: 640px) {
+  .bmw .ctrl-btn:not(.street__pause) {
+    height: 44px;
+    padding: 0 14px;
+  }
+
+  .bmw .ctrl-btn--icon {
+    min-width: 46px;
+  }
+
+  .line {
+    height: 40px;
+  }
+
+  .line i {
+    top: 18px;
+  }
+
+  .line b {
+    top: 11px;
+  }
+}
